@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Granizados & Cócteles S.A.S. - Bebidas de Calidad</title>
+    <style>
+        :root {
+            --primary: #2E86AB;
+            --secondary: #A23B72;
+            --accent: #F18F01;
+            --light: #F7F7F7;
+            --dark: #333333;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-icon {
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        
+        nav ul li a:hover {
+            background-color: rgba(255,255,255,0.2);
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1558618666-fcd25856cd63?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #e07d00;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        section {
+            padding: 4rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary);
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent);
+            margin: 10px auto;
+        }
+        
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .process-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        
+        .process-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .process-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .stakeholders-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .stakeholders-table th {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+        }
+        
+        .stakeholders-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .stakeholders-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .pillars {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .pillar-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--primary);
+        }
+        
+        .pillar-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .pillar-card h3 i {
+            margin-right: 10px;
+        }
+        
+        .objectives {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .objective-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .objective-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .objective-card ul {
+            list-style-position: inside;
+        }
+        
+        .objective-card li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .order-form {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .product-card {
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .product-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+        }
+        
+        .iso-section {
+            margin-bottom: 3rem;
+        }
+        
+        .iso-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+        
+        .iso-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .iso-card ul {
+            list-style-position: inside;
+        }
+        
+        .iso-card li {
+            margin-bottom: 0.5rem;
+        }
+        
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .footer-column h3 {
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-column ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--accent);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #444;
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 0.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-cocktail logo-icon"></i>
+                    <span>Granizados & Cócteles</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#nosotros">Nosotros</a></li>
+                        <li><a href="#procesos">Procesos</a></li>
+                        <li><a href="#partes-interesadas">Partes Interesadas</a></li>
+                        <li><a href="#sistema-integrado">Sistema Integrado</a></li>
+                        <li><a href="#pedidos">Pedidos</a></li>
+                        <li><a href="#normas-iso">Normas ISO</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section id="inicio" class="hero">
+        <div class="container">
+            <h1>Granizados & Cócteles S.A.S.</h1>
+            <p>Diseño, preparación, decoración, empaque, comercialización y distribución de bebidas frías y cócteles de la más alta calidad</p>
+            <a href="#pedidos" class="btn">Realizar Pedido</a>
+        </div>
+    </section>
+
+    <section id="nosotros">
+        <div class="container">
+            <h2 class="section-title">Sobre Nosotros</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>En Granizados & Cócteles S.A.S. nos especializamos en la creación de bebidas frías y cócteles innovadores que satisfacen los más altos estándares de calidad. Nuestro Sistema Integrado de Gestión garantiza procesos eficientes y productos excepcionales.</p>
+                    <p>Nuestro alcance incluye las áreas de gestión gerencial, gestión de la calidad, compras, recursos humanos, mantenimiento, laboratorio de calidad y finanzas, implementándose en nuestra planta de producción y puntos de venta.</p>
+                    <p>Nos regimos por los requisitos de la norma ISO 9001:2015 para la gestión de la calidad y la mejora continua, garantizando la satisfacción del cliente y el cumplimiento de requisitos legales y reglamentarios aplicables.</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Nuestros productos">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="procesos" style="background-color: #f9f9f9;">
+        <div class="container">
+            <h2 class="section-title">Nuestros Procesos</h2>
+            <div class="process-grid">
+                <div class="process-card">
+                    <i class="fas fa-pencil-alt process-icon"></i>
+                    <h3>Diseño</h3>
+                    <p>Creación de recetas innovadoras y atractivas para satisfacer los gustos de nuestros clientes.</p>
+                </div>
+                <div class="process-card">
+                    <i class="fas fa-blender process-icon"></i>
+                    <h3>Preparación</h3>
+                    <p>Elaboración cuidadosa de cada bebida siguiendo estándares de calidad y seguridad.</p>
+                </div>
+                <div class="process-card">
+                    <i class="fas fa-palette process-icon"></i>
+                    <h3>Decoración</h3>
+                    <p>Presentación atractiva que realza la experiencia sensorial de nuestros productos.</p>
+                </div>
+                <div class="process-card">
+                    <i class="fas fa-box process-icon"></i>
+                    <h3>Empaque</h3>
+                    <p>Envases seguros y ecológicos que preservan la calidad y frescura de nuestras bebidas.</p>
+                </div>
+                <div class="process-card">
+                    <i class="fas fa-shopping-cart process-icon"></i>
+                    <h3>Comercialización</h3>
+                    <p>Estrategias de venta que conectan nuestros productos con los consumidores adecuados.</p>
+                </div>
+                <div class="process-card">
+                    <i class="fas fa-truck process-icon"></i>
+                    <h3>Distribución</h3>
+                    <p>Logística eficiente que garantiza la entrega oportuna de nuestros productos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="partes-interesadas">
+        <div class="container">
+            <h2 class="section-title">Partes Interesadas</h2>
+            <p>En Granizados & Cócteles S.A.S. reconocemos la importancia de todas las partes interesadas que influyen en nuestro desempeño y a su vez tienen expectativas específicas.</p>
+            
+            <table class="stakeholders-table">
+                <thead>
+                    <tr>
+                        <th>Parte Interesada</th>
+                        <th>Interés/Expectativas</th>
+                        <th>Respuesta de la Empresa</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Clientes</td>
+                        <td>Bebidas de calidad, seguras, a buen precio, entregadas a tiempo</td>
+                        <td>Cumplimiento de recetas estandarizadas, control de calidad, servicio oportuno</td>
+                    </tr>
+                    <tr>
+                        <td>Empleados</td>
+                        <td>Buen ambiente laboral, seguridad, pagos puntuales, capacitación</td>
+                        <td>Cumplimiento normativo laboral, dotación, SST, planes de formación</td>
+                    </tr>
+                    <tr>
+                        <td>Proveedores</td>
+                        <td>Pagos a tiempo, relaciones estables, volumen de compras</td>
+                        <td>Contratos claros, pagos puntuales, selección y evaluación</td>
+                    </tr>
+                    <tr>
+                        <td>Accionistas/Propietarios</td>
+                        <td>Rentabilidad, sostenibilidad del negocio, reputación</td>
+                        <td>Planificación estratégica, informes financieros, mejora continua</td>
+                    </tr>
+                    <tr>
+                        <td>Gobierno / Entes Reguladores</td>
+                        <td>Cumplimiento de normas de inocuidad, seguridad laboral, tributarias y ambientales</td>
+                        <td>Cumplimiento legal, licencias sanitarias, pago de impuestos, buenas prácticas</td>
+                    </tr>
+                    <tr>
+                        <td>Comunidad</td>
+                        <td>Impacto ambiental reducido, responsabilidad social</td>
+                        <td>Manejo adecuado de residuos, campañas de sostenibilidad, empleo local</td>
+                    </tr>
+                    <tr>
+                        <td>Competencia / Sector</td>
+                        <td>Respeto a normas de mercado, innovación</td>
+                        <td>Precios justos, diferenciación por calidad e innovación</td>
+                    </tr>
+                    <tr>
+                        <td>Distribuidores / Aliados comerciales</td>
+                        <td>Estabilidad de suministro, calidad constante</td>
+                        <td>Acuerdos de distribución, estándares de calidad en la producción</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="sistema-integrado" style="background-color: #f9f9f9;">
+        <div class="container">
+            <h2 class="section-title">Sistema Integrado de Gestión</h2>
+            
+            <div class="pillars">
+                <div class="pillar-card">
+                    <h3><i class="fas fa-shield-alt"></i> Seguridad</h3>
+                    <p>Garantizamos condiciones laborales seguras mediante capacitaciones, protocolos de higiene y uso de equipos de protección personal.</p>
+                </div>
+                <div class="pillar-card">
+                    <h3><i class="fas fa-award"></i> Calidad</h3>
+                    <p>Aseguramos la satisfacción del cliente a través de estándares de producción, control de proveedores y mejora continua.</p>
+                </div>
+                <div class="pillar-card">
+                    <h3><i class="fas fa-leaf"></i> Medio Ambiente</h3>
+                    <p>Promovemos el uso eficiente de recursos y la gestión responsable de residuos, reduciendo nuestro impacto en la comunidad.</p>
+                </div>
+                <div class="pillar-card">
+                    <h3><i class="fas fa-database"></i> Sistema de Información</h3>
+                    <p>Integramos los procesos clave de la empresa, optimizando la trazabilidad, el control y la toma de decisiones estratégicas.</p>
+                </div>
+            </div>
+            
+            <h3 class="section-title" style="margin-top: 4rem;">Objetivos Integrados</h3>
+            
+            <div class="objectives">
+                <div class="objective-card">
+                    <h3><i class="fas fa-award"></i> Calidad</h3>
+                    <ul>
+                        <li>Asegurar la satisfacción del cliente con al menos un <strong>90% de aceptación</strong> en encuestas de servicio.</li>
+                        <li>Estandarizar todas las recetas para garantizar uniformidad en sabor y presentación.</li>
+                        <li>Reducir en un <strong>20% las quejas y reclamos</strong> en el primer año.</li>
+                    </ul>
+                </div>
+                <div class="objective-card">
+                    <h3><i class="fas fa-hard-hat"></i> Seguridad y Salud en el Trabajo (SST)</h3>
+                    <ul>
+                        <li>Mantener una tasa de <strong>cero accidentes laborales graves</strong>.</li>
+                        <li>Capacitar al <strong>100% de los empleados</strong> en manipulación segura de alimentos y uso de equipos.</li>
+                        <li>Implementar protocolos de bioseguridad en todas las áreas de trabajo.</li>
+                    </ul>
+                </div>
+                <div class="objective-card">
+                    <h3><i class="fas fa-leaf"></i> Ambiental</h3>
+                    <ul>
+                        <li>Reducir en un <strong>30% el consumo de plásticos de un solo uso</strong> en un año.</li>
+                        <li>Implementar separación de residuos y reciclaje en un <strong>100% de las áreas de producción</strong>.</li>
+                        <li>Promover el ahorro de energía y agua con una reducción mínima del <strong>10% anual</strong>.</li>
+                    </ul>
+                </div>
+                <div class="objective-card">
+                    <h3><i class="fas fa-laptop-code"></i> Sistema de Información</h3>
+                    <ul>
+                        <li>Implementar un software de inventario y ventas en un plazo de 6 meses.</li>
+                        <li>Digitalizar el <strong>100% de los registros de calidad, seguridad y ambiente</strong> en el primer año.</li>
+                        <li>Establecer un tablero de indicadores en tiempo real para la toma de decisiones estratégicas.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pedidos">
+        <div class="container">
+            <h2 class="section-title">Realiza tu Pedido</h2>
+            <p>Selecciona tus productos favoritos y completa el formulario para realizar tu pedido.</p>
+            
+            <div class="product-grid">
+                <div class="product-card">
+                    <img src="https://cfyl-wordpress-static-content-dev.s3.amazonaws.com/wp-content/uploads/2018/08/strawberry-slushie.jpg" alt="Granizado de Fresa">
+                    <h3>Granizado de Fresa</h3>
+                    <p>Refrescante bebida con sabor a fresa natural</p>
+                    <p><strong>$8.000</strong></p>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1536935338788-846bb9981813?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Cóctel Tropical">
+                    <h3>Cóctel Tropical</h3>
+                    <p>Mezcla exótica de frutas tropicales</p>
+                    <p><strong>$12.000</strong></p>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Granizado de Limón">
+                    <h3>Granizado de Limón</h3>
+                    <p>Clásico y refrescante sabor a limón</p>
+                    <p><strong>$7.000</strong></p>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Cóctel Especial">
+                    <h3>Cóctel Especial</h3>
+                    <p>Nuestra creación más exclusiva</p>
+                    <p><strong>$15.000</strong></p>
+                </div>
+            </div>
+            
+            <div class="order-form">
+                <form id="orderForm">
+                    <div class="form-group">
+                        <label for="name">Nombre completo</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Correo electrónico</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Teléfono</label>
+                        <input type="tel" id="phone" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="address">Dirección de entrega</label>
+                        <textarea id="address" rows="3" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="product">Producto</label>
+                        <select id="product" required>
+                            <option value="">Selecciona un producto</option>
+                            <option value="fresa">Granizado de Fresa - $8.000</option>
+                            <option value="tropical">Cóctel Tropical - $12.000</option>
+                            <option value="limon">Granizado de Limón - $7.000</option>
+                            <option value="especial">Cóctel Especial - $15.000</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="quantity">Cantidad</label>
+                        <input type="number" id="quantity" min="1" value="1" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="date">Fecha de entrega deseada</label>
+                        <input type="date" id="date" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="comments">Comentarios adicionales</label>
+                        <textarea id="comments" rows="3"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn">Realizar Pedido</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section id="normas-iso" style="background-color: #f9f9f9;">
+        <div class="container">
+            <h2 class="section-title">Cumplimiento de Normas ISO</h2>
+            
+            <div class="iso-section">
+                <div class="iso-card">
+                    <h3><i class="fas fa-certificate"></i> ISO 9001:2015 - Sistema de Gestión de Calidad</h3>
+                    <p>Nuestra empresa implementa y mantiene un Sistema de Gestión de Calidad conforme a los requisitos de la norma ISO 9001:2015, asegurando:</p>
+                    <ul>
+                        <li>Enfoque al cliente y satisfacción de sus necesidades</li>
+                        <li>Gestión por procesos para mejorar la eficiencia</li>
+                        <li>Mejora continua de nuestros productos y servicios</li>
+                        <li>Toma de decisiones basada en evidencia</li>
+                        <li>Liderazgo y compromiso de la dirección</li>
+                    </ul>
+                    <p><strong>Requisitos aplicables:</strong> Gestión por procesos, enfoque al cliente, mejora continua, cumplimiento de normas del Invima y del Código de Alimentos (Decreto 3075/1997 en Colombia).</p>
+                </div>
+                
+                <div class="iso-card">
+                    <h3><i class="fas fa-certificate"></i> ISO 14001 - Sistema de Gestión Ambiental</h3>
+                    <p>Nos comprometemos con la protección del medio ambiente mediante la implementación de un Sistema de Gestión Ambiental basado en la norma ISO 14001, que nos permite:</p>
+                    <ul>
+                        <li>Identificar y controlar nuestros aspectos e impactos ambientales</li>
+                        <li>Cumplir con requisitos legales y reglamentarios aplicables</li>
+                        <li>Establecer objetivos ambientales medibles</li>
+                        <li>Promover la conciencia ambiental entre empleados y partes interesadas</li>
+                        <li>Reducir nuestro impacto ambiental mediante la mejora continua</li>
+                    </ul>
+                    <p><strong>Requisitos aplicables:</strong> Identificación de aspectos e impactos ambientales, cumplimiento de la Ley 99/1993, Resolución 1407/2018 (gestión de residuos plásticos), y regulaciones locales sobre vertimientos y uso eficiente de agua y energía.</p>
+                </div>
+                
+                <div class="iso-card">
+                    <h3><i class="fas fa-certificate"></i> ISO 45001 - Sistema de Gestión de Seguridad y Salud en el Trabajo</h3>
+                    <p>Garantizamos condiciones de trabajo seguras y saludables para todos nuestros colaboradores mediante la implementación de un Sistema de Gestión de Seguridad y Salud en el Trabajo conforme a la norma ISO 45001, que incluye:</p>
+                    <ul>
+                        <li>Identificación de peligros y evaluación de riesgos laborales</li>
+                        <li>Implementación de controles para eliminar o reducir riesgos</li>
+                        <li>Cumplimiento de requisitos legales aplicables</li>
+                        <li>Participación y consulta de los trabajadores</li>
+                        <li>Preparación y respuesta ante emergencias</li>
+                        <li>Mejora continua del desempeño en SST</li>
+                    </ul>
+                    <p><strong>Requisitos aplicables:</strong> Cumplimiento de la Resolución 0312/2019 (SG-SST en Colombia), Ley 1562/2012 en seguridad y riesgos laborales, y protocolos exigidos por el Ministerio de Trabajo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Granizados & Cócteles S.A.S.</h3>
+                    <p>Diseño, preparación, decoración, empaque, comercialización y distribución de bebidas frías y cócteles de la más alta calidad.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#nosotros">Nosotros</a></li>
+                        <li><a href="#procesos">Procesos</a></li>
+                        <li><a href="#pedidos">Pedidos</a></li>
+                        <li><a href="#normas-iso">Normas ISO</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contacto</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> [Ciudad/Localidad]</li>
+                        <li><i class="fas fa-phone"></i> +57 XXX XXX XXXX</li>
+                        <li><i class="fas fa-envelope"></i> info@granizadosycockteles.com</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Síguenos</h3>
+                    <ul>
+                        <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+                        <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                        <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Granizados & Cócteles S.A.S. - Todos los derechos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Manejo del formulario de pedidos
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const product = document.getElementById('product').options[document.getElementById('product').selectedIndex].text;
+            const quantity = document.getElementById('quantity').value;
+            
+            alert(`¡Gracias ${name}! Tu pedido de ${quantity} ${product} ha sido recibido. Nos pondremos en contacto contigo pronto para confirmar los detalles.`);
+            
+            // Aquí normalmente se enviarían los datos a un servidor
+            document.getElementById('orderForm').reset();
+        });
+        
+        // Navegación suave
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
